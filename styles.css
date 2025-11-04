@@ -1,0 +1,605 @@
+.pila-elemento {
+  width: 40px;
+  height: 40px;
+  margin: 2px auto;
+  background-color: #ffaa33;
+  border: 2px solid #000;
+  border-radius: 6px;
+  color: white;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Animación PUSH: aparece desde abajo */
+.push {
+  transform: translateY(40px);
+  opacity: 0;
+  animation: pushIn 0.3s forwards;
+}
+
+@keyframes pushIn {
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Animación POP: se desvanece hacia abajo */
+.pop {
+  transform: translateY(0);
+  opacity: 1;
+  animation: popOut 0.3s forwards;
+}
+
+@keyframes popOut {
+  to {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+}
+/* === 🔸 Transiciones animadas del grafo === */
+
+/* Cuando una transición está activa */
+path.activa, line.activa {
+  stroke: orange;
+  stroke-width: 3;
+  animation: mover-flecha 1s linear infinite;
+}
+
+/* Animación: puntos recorren la línea */
+@keyframes mover-flecha {
+  0% {
+    stroke-dasharray: 10;
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dasharray: 10;
+    stroke-dashoffset: -20;
+  }
+}
+/* === 🔸 Estilos para los nodos del grafo === */
+/* Estados (círculos) del grafo */
+circle.estado {
+  fill: rgba(255,255,255,0.7); /* suave/transparente */
+  stroke: #555;
+  stroke-width: 2;
+  transition: fill 0.25s ease, stroke 0.25s ease, stroke-width 0.25s ease;
+}
+circle.estado.final {
+  stroke: #444;
+}
+circle.estado.activo {
+  fill: #cfe8ff; /* azul muy suave al estar activo */
+  stroke: #2d6cdf;
+  stroke-width: 3;
+}
+circle.nodo {
+  fill: #ffaa33;
+  stroke: #000;
+  stroke-width: 2;
+  transition: fill 0.3s ease, stroke 0.3s ease;
+}
+circle.nodo:hover {
+  fill: #ffcc66;
+  stroke: #333;
+}
+text.etiqueta {
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  fill: #000;
+  pointer-events: none;
+}
+/* === 🔸 Estilos para los elementos de la pila === */
+.pila-elemento {
+  width: 40px;
+  height: 40px;
+  margin: 2px auto;
+  background-color: #ffaa33;
+  border: 2px solid #000;
+  border-radius: 6px;
+  color: white;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Animación PUSH: aparece desde abajo */
+.push {
+  transform: translateY(40px);
+  opacity: 0;
+  animation: pushIn 0.3s forwards;
+  
+}
+@keyframes pushIn {
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+/* Animación POP: se desvanece hacia abajo */
+.pop {
+  transform: translateY(0);
+  opacity: 1;
+  animation: popOut 0.3s forwards;
+}
+@keyframes popOut {
+  to {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+}
+/*
+estilo de la visualizacion de lo visual sea centrado y ordenado,
+con colores agradables a la vista y transiciones suaves y llamativos*/  body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  position: relative;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* Fondo futurista con gradientes cian, azul y rojo - tonos suaves */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  background: 
+    radial-gradient(circle at 20% 50%, rgba(150, 230, 255, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(150, 200, 255, 0.18) 0%, transparent 50%),
+    radial-gradient(circle at 40% 20%, rgba(180, 220, 255, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 60% 30%, rgba(255, 180, 200, 0.12) 0%, transparent 50%),
+    radial-gradient(circle at 30% 70%, rgba(255, 200, 210, 0.15) 0%, transparent 50%),
+    linear-gradient(135deg, #0a0e27 0%, #1a1f3a 25%, #0f1419 50%, #1a2a4a 75%, #0a1a2e 100%);
+  background-size: 100% 100%;
+  animation: fondoAnimado 20s ease-in-out infinite;
+  box-shadow: 
+    inset 0 0 200px rgba(150, 230, 255, 0.05),
+    inset 0 0 100px rgba(150, 200, 255, 0.08),
+    inset 0 0 150px rgba(255, 180, 200, 0.04),
+    0 0 300px rgba(150, 230, 255, 0.03);
+}
+
+/* Efectos de brillo y ondas tecnológicas - tonos suaves */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background-image: 
+    linear-gradient(0deg, transparent 24%, rgba(150, 230, 255, 0.03) 25%, rgba(150, 230, 255, 0.03) 26%, transparent 27%, transparent 74%, rgba(150, 200, 255, 0.03) 75%, rgba(150, 200, 255, 0.03) 76%, transparent 77%, transparent),
+    linear-gradient(90deg, transparent 24%, rgba(150, 230, 255, 0.03) 25%, rgba(150, 230, 255, 0.03) 26%, transparent 27%, transparent 74%, rgba(150, 200, 255, 0.03) 75%, rgba(150, 200, 255, 0.03) 76%, transparent 77%, transparent);
+  background-size: 50px 50px;
+  opacity: 0.3;
+  animation: gridMove 15s linear infinite;
+  box-shadow: 
+    inset 0 0 150px rgba(150, 230, 255, 0.04),
+    inset 0 0 80px rgba(150, 200, 255, 0.05);
+}
+
+/* Animación del fondo */
+@keyframes fondoAnimado {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Animación del grid tecnológico */
+@keyframes gridMove {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(50px, 50px);
+  }
+}
+
+/* === 🔸 Puntos de circuito/diamantes con destellos === */
+.circuit-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.circuit-node {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: linear-gradient(135deg, #ff8fa3, #ffb3c1, #ff8fa3);
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  box-shadow: 
+    0 0 8px rgba(255, 180, 200, 0.4),
+    0 0 15px rgba(255, 180, 200, 0.3),
+    0 0 25px rgba(255, 180, 200, 0.2),
+    inset 0 0 8px rgba(255, 255, 255, 0.3);
+  animation: destelloDiamante 2s ease-in-out infinite;
+  transform: rotate(45deg);
+}
+
+/* Efecto de diamante con bordes - tonos suaves */
+.circuit-node::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  right: -3px;
+  bottom: -3px;
+  border: 2px solid rgba(255, 180, 200, 0.4);
+  border-radius: 50%;
+  transform: rotate(45deg);
+  animation: rotarDestello 3s linear infinite;
+}
+
+.circuit-node::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(45deg);
+  width: 4px;
+  height: 4px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
+  animation: brilloCentro 1.5s ease-in-out infinite;
+}
+
+/* Posiciones de los nodos */
+.node1 { top: 15%; left: 10%; animation-delay: 0s; }
+.node2 { top: 25%; left: 30%; animation-delay: 0.3s; }
+.node3 { top: 10%; left: 50%; animation-delay: 0.6s; }
+.node4 { top: 20%; left: 70%; animation-delay: 0.9s; }
+.node5 { top: 35%; left: 15%; animation-delay: 1.2s; }
+.node6 { top: 45%; left: 40%; animation-delay: 1.5s; }
+.node7 { top: 30%; left: 60%; animation-delay: 1.8s; }
+.node8 { top: 40%; left: 85%; animation-delay: 2.1s; }
+.node9 { top: 60%; left: 20%; animation-delay: 2.4s; }
+.node10 { top: 70%; left: 45%; animation-delay: 2.7s; }
+.node11 { top: 55%; left: 65%; animation-delay: 3s; }
+.node12 { top: 65%; left: 90%; animation-delay: 3.3s; }
+
+/* Animación de destello tipo diamante - tonos suaves */
+@keyframes destelloDiamante {
+  0%, 100% {
+    opacity: 0.7;
+    transform: rotate(45deg) scale(1);
+    box-shadow: 
+      0 0 8px rgba(255, 180, 200, 0.4),
+      0 0 15px rgba(255, 180, 200, 0.3),
+      0 0 25px rgba(255, 180, 200, 0.2),
+      inset 0 0 8px rgba(255, 255, 255, 0.3);
+  }
+  50% {
+    opacity: 0.9;
+    transform: rotate(45deg) scale(1.15);
+    box-shadow: 
+      0 0 12px rgba(255, 180, 200, 0.5),
+      0 0 20px rgba(255, 180, 200, 0.4),
+      0 0 30px rgba(255, 180, 200, 0.3),
+      inset 0 0 12px rgba(255, 255, 255, 0.5);
+  }
+}
+
+/* Animación de rotación del destello - tonos suaves */
+@keyframes rotarDestello {
+  0% {
+    transform: rotate(45deg);
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: rotate(225deg);
+    opacity: 0.4;
+  }
+}
+
+/* Animación del centro brillante - tonos suaves */
+@keyframes brilloCentro {
+  0%, 100% {
+    opacity: 0.6;
+    transform: translate(-50%, -50%) rotate(45deg) scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: translate(-50%, -50%) rotate(45deg) scale(1.3);
+  }
+}
+
+/* Líneas de conexión entre nodos del circuito - tonos suaves */
+.circuit-connection {
+  position: absolute;
+  height: 2px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(255, 180, 200, 0.25) 20%, 
+    rgba(255, 180, 200, 0.35) 50%, 
+    rgba(255, 180, 200, 0.25) 80%, 
+    transparent 100%);
+  box-shadow: 0 0 6px rgba(255, 180, 200, 0.3);
+  transform-origin: left center;
+  z-index: -1;
+  pointer-events: none;
+  animation: pulsoConexion 3s ease-in-out infinite;
+}
+
+/* Animación de pulso en las conexiones - tonos suaves */
+@keyframes pulsoConexion {
+  0%, 100% {
+    opacity: 0.25;
+    box-shadow: 0 0 6px rgba(255, 180, 200, 0.2);
+  }
+  50% {
+    opacity: 0.5;
+    box-shadow: 0 0 10px rgba(255, 180, 200, 0.4);
+  }
+}
+
+/* Animación de movimiento de las líneas */
+@keyframes lineasMovimiento {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate(50px, 50px);
+    opacity: 0.3;
+  }
+}
+
+/* Movimiento flotante para los nodos */
+@keyframes flotarNodo {
+  0%, 100% {
+    transform: translate(0, 0) rotate(45deg);
+  }
+  25% {
+    transform: translate(10px, -15px) rotate(45deg);
+  }
+  50% {
+    transform: translate(-10px, -10px) rotate(45deg);
+  }
+  75% {
+    transform: translate(-5px, 15px) rotate(45deg);
+  }
+}
+
+/* Aplicar movimiento flotante a cada nodo */
+.node1, .node2, .node3, .node4, .node5, .node6,
+.node7, .node8, .node9, .node10, .node11, .node12 {
+  animation: destelloDiamante 2s ease-in-out infinite, flotarNodo 8s ease-in-out infinite !important;
+}
+
+ 
+
+.contenedor-grafo, .contenedor-pila {
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 12px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  padding: 20px;
+  margin: 10px;
+}
+
+h2 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 15px;
+}
+svg {
+  display: block;
+  margin: 0 auto;
+}
+
+/* === 🔸 Estilos generales === */   
+/* El fondo futurista está definido en el body anterior */ 
+
+/* Descripción instantánea (traza) */
+#di {
+  white-space: pre-wrap;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  background: rgba(255,255,255,0.75);
+  border: 1px solid #d0d7de;
+  border-radius: 8px;
+  padding: 12px;
+  margin-top: 12px;
+  margin-bottom: 20px;
+  color: #222;
+}
+
+/* Sección de recursos del proyecto */
+.recursos-proyecto {
+  width: 100%;
+  max-width: 1100px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid #e1e4e8;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+  margin: 20px auto;
+  text-align: center;
+}
+
+.recursos-proyecto h3 {
+  color: #2a4b8d;
+  margin-bottom: 10px;
+  font-size: 1.3em;
+}
+
+.recursos-proyecto p {
+  color: #333;
+  margin-bottom: 15px;
+  font-size: 1em;
+}
+
+.drive-link {
+  display: inline-block;
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #4285f4, #34a853);
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 1.1em;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.drive-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+  background: linear-gradient(135deg, #357ae8, #2e8b47);
+}
+
+/* Cita bíblica */
+.cita-biblica {
+  width: 100%;
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 30px 20px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 12px;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.1);
+}
+
+.cita-biblica .texto-cita {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-style: italic;
+  font-size: 2.5em;
+  color: #2a4b8d;
+  margin: 0;
+  padding: 0;
+  line-height: 1.4;
+  font-weight: 400;
+}
+
+.cita-biblica .referencia {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-style: italic;
+  font-size: 1.8em;
+  color: #555;
+  margin-top: 15px;
+  font-weight: 400;
+}
+
+/* Encabezado institucional */
+.institucional {
+  width: 100%;
+  max-width: 1100px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid #e1e4e8;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+  margin-bottom: 16px;
+}
+.institucional-header {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.umg-logo {
+  width: 84px;
+  height: 84px;
+  object-fit: contain;
+}
+.institucional-texto h2 {
+  margin: 0 0 4px 0;
+  color: #b51d1d; /* tono institucional suave */
+  letter-spacing: 0.3px;
+}
+.institucional-texto h3 {
+  margin: 0 0 6px 0;
+  color: #2a4b8d;
+  font-weight: 600;
+}
+.institucional-texto p {
+  margin: 2px 0;
+  color: #333;
+}
+.contenedor-principal {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  width: 100%;
+  max-width: 1200px;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.contenedor-grafo, .contenedor-pila {
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 12px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  padding: 20px;
+  margin: 10px;
+} 
+h2 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 15px;
+}
+svg {
+  display: block;
+  margin: 0 auto;
+}
+/* === 🔸 Estilos para los nodos del grafo === */ 
+circle.nodo {
+  fill: #ffaa33;
+  stroke: #000;
+  stroke-width: 2;
+  transition: fill 0.3s ease, stroke 0.3s ease;
+}   
+circle.nodo:hover {
+  fill: #ffcc66;
+  stroke: #333;
+} 
+text.etiqueta {
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  fill: #000;
+  pointer-events: none;
+} 
+/* === 🔸 Estilos para los elementos de la pila === */ 
+.pila-elemento {
+  width: 40px;
+  height: 40px;
+  margin: 2px auto;
+  background-color: #ffaa33;
+  border: 2px solid #000;
+  border-radius: 6px;
+  color: white;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+} 
+    
